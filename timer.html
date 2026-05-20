@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pro Timer</title>
+</head>
+
+<body style="font-family:Arial;text-align:center;margin-top:80px;background:#111;color:white;">
+
+<h2>⏱ Pro Timer</h2>
+
+<input id="min" placeholder="Minut" style="padding:10px;width:80px;">
+<input id="sec" placeholder="Sekund" style="padding:10px;width:80px;">
+
+<h1 id="display">00:00</h1>
+
+<button onclick="start()">Start</button>
+<button onclick="pause()">Pause</button>
+<button onclick="reset()">Reset</button>
+
+<script>
+
+let total = 0;
+let timer = null;
+let running = false;
+
+function updateDisplay(){
+    let m = Math.floor(total / 60);
+    let s = total % 60;
+
+    document.getElementById("display").innerText =
+    String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+}
+
+function start(){
+
+    if(!running){
+        let m = Number(document.getElementById("min").value) || 0;
+        let s = Number(document.getElementById("sec").value) || 0;
+
+        if(total === 0){
+            total = (m * 60) + s;
+        }
+
+        if(total <= 0){
+            alert("Vaqt kiriting!");
+            return;
+        }
+
+        running = true;
+
+        timer = setInterval(()=>{
+            total--;
+
+            updateDisplay();
+
+            if(total <= 0){
+                clearInterval(timer);
+                running = false;
+                alert("⏰ Vaqt tugadi!");
+            }
+
+        },1000);
+    }
+}
+
+function pause(){
+    clearInterval(timer);
+    running = false;
+}
+
+function reset(){
+    clearInterval(timer);
+    running = false;
+    total = 0;
+
+    document.getElementById("display").innerText = "00:00";
+    document.getElementById("min").value = "";
+    document.getElementById("sec").value = "";
+}
+
+</script>
+
+</body>
+</html>
